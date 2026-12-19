@@ -1,24 +1,25 @@
-// All wording, services and contact details for the FINSAAM site.
+// All wording and services for the FINSAAM site. Contact details are in .env.
 // Edit this file; the dev server updates the page as you save.
 
 export const brand = { name: 'FINSAAM' };
 
-// CONTACT DETAILS: fill these in before going live.
+// CONTACT DETAILS come from the .env file (see .env.example). Set them before going live.
 // While a value is empty the site shows a placeholder and the enquiry form tells
 // the visitor that nothing was sent, so no enquiry is ever silently lost.
+const env = import.meta.env;
 export const contact = {
-  phone: '',      // e.g. '+91 98765 43210'
-  whatsapp: '',   // digits only with country code, e.g. '919876543210'
-  email: '',      // e.g. 'hello@yourdomain.com'
-  address: '',    // e.g. '12, Main Road, Chennai 600001'
-  hours: '',      // e.g. 'Monday to Saturday, 10 am to 7 pm'
+  phone: env.VITE_PHONE || '',
+  whatsapp: env.VITE_WHATSAPP || '',
+  email: env.VITE_EMAIL || '',
+  address: env.VITE_ADDRESS || '',
+  hours: env.VITE_HOURS || '',
 };
 
-// Social pages shown in the footer. Paste each page's full address to make its icon clickable.
+// Social pages shown in the footer, also set in .env. An icon is clickable once its address is set.
 export const social = [
-  { name: 'Facebook', icon: 'facebook', url: '' },
-  { name: 'Twitter', icon: 'twitter', url: '' },
-  { name: 'YouTube', icon: 'youtube', url: '' },
+  { name: 'Facebook', icon: 'facebook', url: env.VITE_FACEBOOK_URL || '' },
+  { name: 'Twitter', icon: 'twitter', url: env.VITE_TWITTER_URL || '' },
+  { name: 'YouTube', icon: 'youtube', url: env.VITE_YOUTUBE_URL || '' },
 ];
 
 export const tagline = ['Finance', 'Tax', 'Loans'];

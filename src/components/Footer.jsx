@@ -20,7 +20,7 @@ export default function Footer() {
       </div>
       <div className="wrap"><div className="foot-end">
         <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-        {/* An icon becomes a link once its address is filled in, in content.js. */}
+        {/* An icon becomes a link once its address is set in .env. */}
         <ul className="social">{social.map(s => (
           <li key={s.name}>{s.url
             ? <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${brand.name} on ${s.name}`}><Icon name={s.icon} /></a>
